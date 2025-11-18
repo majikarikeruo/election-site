@@ -1,5 +1,7 @@
 import { ElectoralSystem } from './types';
 
+export type { ElectoralSystem } from './types';
+
 export const electoralSystems: ElectoralSystem[] = [
   {
     id: 'uk-fptp',

@@ -134,6 +134,21 @@ export default function SystemsPage() {
                       </p>
                     </div>
                   )}
+
+                  <div className="mt-4 flex gap-3">
+                    <Link
+                      href={`/systems/${system.id}`}
+                      className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg text-center font-semibold hover:bg-blue-700 transition-colors"
+                    >
+                      詳しく見る
+                    </Link>
+                    <Link
+                      href={`/simulator?system=${system.id}`}
+                      className="flex-1 px-4 py-2 bg-white border-2 border-blue-600 text-blue-600 rounded-lg text-center font-semibold hover:bg-blue-50 transition-colors"
+                    >
+                      シミュレート
+                    </Link>
+                  </div>
                 </div>
               ))}
             </div>

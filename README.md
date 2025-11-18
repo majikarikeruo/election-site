@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 世界の選挙制度比較サイト
 
-## Getting Started
+日本の選挙データを使って、世界各国の選挙制度をシミュレーションできるWebアプリケーションです。
 
-First, run the development server:
+## 概要
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+このサイトでは、世界12種類の選挙制度について学び、日本の過去の選挙データ（2021年衆議院選挙・参議院選挙）に各国の制度を適用した場合、どのように結果が変わるかをシミュレーションできます。
+
+### 主な機能
+
+- **12種類の選挙制度の詳細解説**
+  - 多数代表制（イギリス、フランス、オーストラリアなど）
+  - 比例代表制（オランダ、フィンランド、スウェーデンなど）
+  - 混合制（日本、ドイツ）
+  - その他（台湾旧制度など）
+
+- **シミュレーション機能**
+  - 2021年衆議院選挙データ（465議席、289選挙区）
+  - 2021年参議院選挙データ（124議席、47選挙区）
+  - 複数の選挙制度を同時比較
+  - ガラハー指数（比例性指標）と有効政党数の計算
+
+- **データ可視化**
+  - 棒グラフ：政党別議席数の比較
+  - 円グラフ：議席配分の視覚化
+  - レーダーチャート：選挙制度の特性比較
+
+## 技術スタック
+
+- **フレームワーク**: Next.js 16 (App Router)
+- **言語**: TypeScript
+- **スタイリング**: TailwindCSS
+- **グラフ**: Recharts
+- **アイコン**: Lucide React
+
+## ディレクトリ構造
+
+```
+election-site/
+├── app/                    # Next.js App Router
+│   ├── page.tsx           # ホームページ
+│   ├── systems/           # 選挙制度関連
+│   │   ├── page.tsx      # 一覧ページ
+│   │   └── [id]/         # 詳細ページ（動的ルート）
+│   ├── simulator/         # シミュレーターページ
+│   └── comparison/        # 制度比較ページ
+├── components/            # 再利用可能なコンポーネント
+│   ├── PieChartComparison.tsx
+│   └── SystemComparisonRadar.tsx
+├── lib/                   # コアロジック
+│   ├── types.ts          # 型定義
+│   ├── electoral-systems.ts  # 選挙制度データ
+│   ├── simulation-engine.ts  # シミュレーションエンジン
+│   └── data/             # 選挙データ
+│       ├── election-2021-lower-house.ts
+│       └── election-2021-upper-house.ts
+└── public/               # 静的アセット
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## セットアップ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 前提条件
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js 18以上
+- npm または yarn
 
-## Learn More
+### インストール
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+# リポジトリのクローン
+git clone <repository-url>
+cd election-site
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 依存関係のインストール
+npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# 開発サーバーの起動
+npm run dev
+```
 
-## Deploy on Vercel
+ブラウザで [http://localhost:3000](http://localhost:3000) を開いてください。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### ビルド
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+# 本番用ビルド
+npm run build
+
+# ビルドしたアプリの起動
+npm start
+```
+
+## 実装されている選挙制度
+
+### 多数代表制
+1. イギリス式小選挙区制（FPTP）
+2. フランス式二回投票制
+3. オーストラリア式選択投票（AV）
+
+### 比例代表制
+4. オランダ式拘束名簿式（ドント式）
+5. フィンランド式非拘束名簿式
+6. スウェーデン式修正サンラグ
+7. アイルランド式単記移譲式（STV）
+8. ベルギー式優先投票付き
+9. スイス式自由連記制
+
+### 混合制
+10. 日本式並立制
+11. ドイツ式併用制（MMP）
+
+### その他
+12. 台湾式単記非移譲式（SNTV）
+
+## シミュレーションエンジン
+
+### 議席配分アルゴリズム
+
+- **ドント式**: 最も一般的な方式。得票を1,2,3...で割る
+- **サンラグ式**: より比例的。得票を1,3,5...で割る
+- **修正サンラグ式**: 最初の除数を1.4にする
+- **ヘア式**: クォータ方式（最大剰余法）
+- **ドループ式**: STV用のクォータ計算
+
+### 比例性指標
+
+- **ガラハー指数**: 得票率と議席率の乖離度を測定（0に近いほど比例的）
+- **有効政党数**: 議席の分散度を示す（2なら二大政党制、3以上なら多党制）
+
+## データソース
+
+- 2021年第49回衆議院議員総選挙
+- 2021年参議院議員通常選挙
+- データは総務省の公開情報を基にサンプル化
+
+## 今後の改善予定
+
+- [ ] 実際の総務省データへの置き換え
+- [ ] より多くの年の選挙データ
+- [ ] カスタムデータでのシミュレーション機能
+- [ ] 選挙区別の詳細結果表示
+- [ ] 英語対応
+- [ ] モバイルアプリ版
+
+## ライセンス
+
+このプロジェクトは教育目的で作成されています。
+
+## 謝辞
+
+選挙データは総務省の公開データを参考にしています。
+選挙制度の情報は各国の選挙管理機関および学術文献を参考にしています。
+
+---
+
+**注意**: このシミュレーションは簡易的なものです。実際の選挙では、制度によって政党の戦略や有権者の投票行動が変化するため、単純に制度を当てはめただけの結果とは異なる可能性があります。

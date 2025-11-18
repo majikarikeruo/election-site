@@ -7,7 +7,8 @@ import { electoralSystems } from '@/lib/electoral-systems';
 import { election2021LowerHouse, actual2021Results } from '@/lib/data/election-2021-lower-house';
 import { election2021UpperHouse } from '@/lib/data/election-2021-upper-house';
 import { compareElectoralSystems } from '@/lib/simulation-engine';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, PieChart, Pie } from 'recharts';
+import { PieChartComparison } from '@/components/PieChartComparison';
 
 export default function SimulatorPage() {
   const [selectedElection, setSelectedElection] = useState<'lower' | 'upper'>('lower');
@@ -44,6 +45,15 @@ export default function SimulatorPage() {
       return data;
     });
   }, [simulationResults, selectedElection]);
+
+  // 政党カラーマップ
+  const partyColors = useMemo(() => {
+    const colorMap = new Map<string, string>();
+    electionData.parties.forEach(party => {
+      colorMap.set(party.id, party.color);
+    });
+    return colorMap;
+  }, [electionData]);
 
   const toggleSystem = (systemId: string) => {
     if (selectedSystems.includes(systemId)) {
@@ -208,6 +218,20 @@ export default function SimulatorPage() {
                     ))}
                   </div>
                 </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 円グラフ比較 */}
+          <div className="mb-8">
+            <h3 className="text-xl font-semibold text-gray-800 mb-4">議席配分の円グラフ</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {simulationResults.map(result => (
+                <PieChartComparison
+                  key={result.systemId}
+                  result={result}
+                  partyColors={partyColors}
+                />
               ))}
             </div>
           </div>

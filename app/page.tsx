@@ -13,6 +13,9 @@ export default function Home() {
               <Link href="/systems" className="text-gray-700 hover:text-blue-600 transition-colors">
                 選挙制度一覧
               </Link>
+              <Link href="/comparison" className="text-gray-700 hover:text-blue-600 transition-colors">
+                制度比較
+              </Link>
               <Link href="/simulator" className="text-gray-700 hover:text-blue-600 transition-colors">
                 シミュレーター
               </Link>
